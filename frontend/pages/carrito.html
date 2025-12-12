@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito - PlixBuy</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="app">
+    
+    <header>
+      <div class="brand">
+        <div class="logo">PB</div>
+        <h2>PlixBuy</h2>
+      </div>
+      <nav>
+        <a href="catalogo.html" class="btn">Catálogo</a>
+        <a href="cliente.html" class="btn">Inicio</a>
+      </nav>
+    </header>
+
+    <h2>Carrito de Compras</h2>
+
+    <!-- PRODUCTOS DEL CARRITO -->
+    <div id="cartItems" class="grid"></div>
+
+    <!-- TOTAL Y BOTÓN CHECKOUT -->
+    <div class="card" style="margin-top:20px">
+      <h3>Total: $<span id="cartTotal">0.00</span></h3>
+      <button id="btnCheckout" class="btn primary">Finalizar Compra</button>
+    </div>
+
+    <!-- FORMULARIO DE ENVÍO Y PAGO -->
+    <div id="checkoutForm" class="card hidden" style="margin-top:20px">
+      <h3>Datos de Envío</h3>
+
+      <form id="formEnvio">
+
+        <label>Nombre completo:</label>
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+
+        <label>Dirección:</label>
+        <input type="text" name="direccion" placeholder="Dirección completa" required>
+
+        <label>Ciudad:</label>
+        <input type="text" name="ciudad" placeholder="Ciudad" required>
+
+        <label>Teléfono:</label>
+        <input type="tel" name="telefono" placeholder="Teléfono" required>
+
+        <label>Correo electrónico (opcional):</label>
+        <input type="email" name="email" placeholder="Correo electrónico">
+
+        <label>Notas adicionales (opcional):</label>
+        <textarea name="notas" placeholder="Indicaciones de entrega, referencias..."></textarea>
+
+        <label>Método de pago:</label>
+        <select name="metodo_pago" required>
+          <option value="Efectivo">Efectivo</option>
+          <option value="Nequi">Nequi</option>
+          <option value="Daviplata">Daviplata</option>
+          <option value="Transferencia">Transferencia Bancaria</option>
+        </select>
+
+        <button type="submit" class="btn primary" style="margin-top:10px;">
+          Confirmar Pedido
+        </button>
+
+      </form>
+    </div>
+
+    <footer>
+      <p>© 2025 Tienda PlixBuy</p>
+    </footer>
+
+  </div>
+
+  <!-- NOTIFICACIÓN -->
+  <div id="notification" class="notification hidden"></div>
+
+  <script src="../js/carrito.js"></script>
+</body>
+</html>

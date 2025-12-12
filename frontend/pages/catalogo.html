@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catálogo - PlixBuy</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">PB</div>
+        <h2>PlixBuy</h2>
+      </div>
+
+      <div class="search">
+        <!-- input para buscar (id requerido por catalogo.js) -->
+        <input id="searchInput" type="text" placeholder="Buscar productos..." aria-label="Buscar productos">
+      </div>
+
+      <nav>
+        <a href="cliente.html" class="btn">Inicio</a>
+      </nav>
+    </header>
+
+    <main class="catalogo-container">
+      <aside class="sidebar" aria-label="Filtros">
+        <h3>Categorías</h3>
+        <!-- UL vacío: las categorías reales las inyecta catalogo.js desde la API -->
+        <ul data-debug="sidebar-list"></ul>
+      </aside>
+
+      <section class="catalogo-main">
+        <div class="sort">
+          <label for="sortSelect">Ordenar por:</label>
+          <select id="sortSelect" aria-label="Ordenar productos">
+            <option value="relevancia">Relevancia</option>
+            <option value="precio-asc">Precio: Menor a Mayor</option>
+            <option value="precio-desc">Precio: Mayor a Menor</option>
+          </select>
+        </div>
+
+        <!-- Grid donde se inyectan las tarjetas -->
+        <div class="grid" id="catalogoGrid" data-debug="catalogo-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 PlixBuy - Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <!-- Botón flotante del carrito -->
+  <div class="cart-floating" id="btnCart" role="button" aria-label="Ir al carrito">
+    <span>🛒</span>
+    <span class="badge-count" id="cartCount">0</span>
+  </div>
+
+  <!-- Script: conserva la misma ruta que usas en tu proyecto -->
+  <script src="../js/catalogo.js"></script>
+<!-- ============================
+     🔵 MODAL DETALLES PRODUCTO
+     ============================ -->
+<div id="productModal" class="product-modal">
+  <div class="modal-content">
+
+    <!-- Cerrar -->
+    <span class="close-modal" id="closeModal">&times;</span>
+
+    <!-- Imagen -->
+    <img id="modalImg" class="modal-img" src="" alt="Producto">
+
+    <!-- Nombre -->
+    <h2 id="modalNombre" class="modal-title"></h2>
+
+    <!-- Categoría -->
+    <p id="modalCategoria" class="modal-description"></p>
+
+    <!-- Precio -->
+    <p id="modalPrecio" class="modal-price"></p>
+
+    <!-- Stock -->
+    <p id="modalStock" class="modal-description"></p>
+
+    <!-- Cantidad -->
+    <div class="quantity-box">
+      <button id="btnRestar">−</button>
+      <input id="cantidadInput" type="number" min="1" value="1">
+      <button id="btnSumar">+</button>
+    </div>
+
+    <!-- Agregar al carrito -->
+    <button id="btnAddCart" class="btn-add-cart">Agregar al carrito</button>
+
+  </div>
+</div>
+
+<div id="notif" class="notif">Producto agregado al carrito</div>
+</body>
+</html>

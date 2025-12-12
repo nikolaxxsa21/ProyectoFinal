@@ -1,0 +1,104 @@
+/* index.css */ 
+/* Estilo: glassmorphism + gradientes + animaciones suaves */ 
+ 
+:root { 
+  --glass-bg: rgba(255,255,255,0.06); 
+  --glass-border: rgba(255,255,255,0.12); 
+  --accent1: #6EE7B7; 
+  --accent2: #60A5FA; 
+  --muted: rgba(255,255,255,0.75); 
+} 
+ 
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+} 
+ 
+html, body { 
+  height: 100%; 
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, 
+"Helvetica Neue", Arial; 
+  -webkit-font-smoothing: antialiased; 
+  -moz-osx-font-smoothing: grayscale; 
+  background: radial-gradient(1200px 600px at 10% 10%, 
+rgba(96,165,250,0.10), transparent 8%), 
+              radial-gradient(900px 500px at 90% 80%, 
+rgba(110,231,183,0.08), transparent 8%), 
+              linear-gradient(180deg, #071124 0%, #0b1220 100%); 
+  color: white; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 48px; 
+  padding-top: 90px; 
+  animation: bgShift 20s ease-in-out infinite alternate; 
+  gap: 24px; 
+} 
+ 
+@keyframes bgShift { 
+  0% { background-position: 0% 0%, 100% 100%, 0% 0%; } 
+  100% { background-position: 10% 5%, 95% 85%, 0% 0%; } 
+} 
+ 
+h1 { 
+  font-size: clamp(1.8rem, 3vw, 2.4rem); 
+  color: #E9F8F3; 
+  text-shadow: 0 4px 18px rgba(2,6,23,0.6); 
+  animation: fadeInUp .6s cubic-bezier(.2,.9,.2,1) both; 
+} 
+ 
+@keyframes fadeInUp { 
+  from { opacity: 0; transform: translateY(10px) scale(.995); } 
+  to   { opacity: 1; transform: translateY(0) scale(1); } 
+} 
+ 
+button { 
+  --padx: 20px; 
+  --pady: 12px; 
+  cursor: pointer; 
+  border: none; 
+  padding: var(--pady) var(--padx); 
+  border-radius: 14px; 
+  font-weight: 700; 
+  letter-spacing: .02em; 
+  font-size: 1rem; 
+  background: linear-gradient(90deg, var(--accent1), var(--accent2)); 
+  color: #04202b; 
+  box-shadow: 0 8px 24px rgba(96,165,250,0.12), 0 1px 0 
+rgba(255,255,255,0.08) inset; 
+  transition: transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s, 
+opacity .15s; 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 10px; 
+  animation: fadeInUp .8s ease both; 
+} 
+ 
+button:hover { 
+  transform: translateY(-4px) scale(1.01); 
+} 
+ 
+button:active { 
+  transform: translateY(-1px) scale(.995); 
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45); 
+} 
+ 
+button:focus { 
+  outline: 3px solid rgba(96,165,250,0.18); 
+  outline-offset: 3px; 
+} 
+ 
+@media (max-width: 720px) { 
+  body { 
+    padding: 24px; 
+    padding-top: 80px; 
+    gap: 18px; 
+  } 
+ 
+  button { 
+    width: 100%; 
+    justify-content: center; 
+  } 
+} 

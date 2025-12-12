@@ -1,0 +1,29 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+  <meta charset="UTF-8" /> 
+  <title>Panel de Administración</title> 
+  <link rel="stylesheet" href="../css/admin.css"> 
+</head> 
+<body> 
+  <header> 
+    <nav> 
+      <a href="users.html">Usuarios</a> 
+      <a href="productos.html">Productos</a> 
+      <a href="venta.html">Ventas</a> 
+    </nav> 
+  </header> 
+  <div class="container"> 
+    <h1>Bienvenido Administrador</h1> 
+    <p>Has iniciado sesión como administrador.</p> 
+    <button onclick="cerrarSesion()">Cerrar sesión</button> 
+  </div> 
+ 
+  <script> 
+    function cerrarSesion() { 
+      localStorage.removeItem('token'); 
+      window.location.href = '../pages/login.html'; 
+    } 
+  </script> 
+</body> 
+</html> 

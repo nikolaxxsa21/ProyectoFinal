@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>plixBuy</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="app">
+<header>
+  <div class="brand">
+    <div class="logo">PB</div>
+    <h2>Plixbuy</h2>
+  </div>
+  <nav>
+    <a href="../pages/login.html" class="btn">Login</a>
+    <a href="../pages/register.html" class="btn primary">Registrarse</a>
+    <a href="../pages/catalogoVisitante.html" class="btn">Catálogo</a>
+  </nav>
+</header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <div class="banner">
+          <h2>Ofertas destacadas</h2>
+          <p>Descubre descuentos increíbles en productos seleccionados.</p>
+        <div class="badges">
+            <a href="catalogo.html?categoria=tecnologia" class="badge">Tecnología</a>
+            <a href="catalogo.html?categoria=hogar" class="badge">Hogar</a>
+            <a href="catalogo.html?categoria=ropa" class="badge">Moda</a>
+        </div>
+        </div>
+        <div class="grid">
+          <div class="card product" 
+               data-id="1" 
+               data-name="Jeans holgados" 
+               data-price="20.00" 
+               data-desc="jeans de algodón holgados para hombre con bolsillos inclinados, estilo holgado y largo.">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.xj5xr1yTAtmy6cir7AmToQHaJ2?pid=Api&P=0&h=180" alt="Producto 1">
+            <h4>Jeans holgados</h4>
+            <span class="price">$20.00</span>
+          </div>
+          <div class="card product" 
+               data-id="2" 
+               data-name="Sudadera con capucha Y2K para hombre" 
+               data-price="35.00" 
+               data-desc="ropa con estampados gráficos, estilo hip hop, gótica, manga larga.">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.imd1Csbcoh_us4oNYyk9uQHaHa?pid=Api&P=0&h=180" alt="Producto 2">
+            <h4>Sudadera con capucha Y2K para hombre</h4>
+            <span class="price">$35.00</span>
+          </div>
+          <div class="card product" 
+               data-id="3" 
+               data-name="Cadena cubana" 
+               data-price="12.00" 
+               data-desc="punta helada de 20 mm para hombre 3 filas, oro de 18 quilates.">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.Sd8TDR_BcGO6cvQXnwSOQgHaG8?pid=Api&P=0&h=180" alt="Producto 3">
+            <h4>Cadena cubana </h4>
+            <span class="price">$12.00</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right card">
+        <h3>Promociones</h3>
+        <p>Envíos gratis a partir de $50.00</p>
+        <p>2x1 en productos seleccionados</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Tienda PlixBuy - Todos los derechos reservados.</p>
+    </footer>
+  </div>
+  <!-- ================================
+     🔵 MODAL ESPECIAL PARA EL INDEX
+     ================================ -->
+<div id="indexModal" class="modal hidden">
+  <div class="modal-content">
+
+    <!-- Cerrar -->
+    <span id="indexClose" class="close">&times;</span>
+
+    <!-- Imagen -->
+    <img id="indexModalImg" src="" class="modal-img" alt="Producto">
+
+    <!-- Nombre -->
+    <h3 id="indexModalName"></h3>
+
+    <!-- Descripción -->
+    <p id="indexModalDesc"></p>
+
+    <!-- Precio -->
+    <p class="price">$<span id="indexModalPrice"></span></p>
+
+    <!-- Botón agregar -->
+    <button id="indexAddCart" class="btn primary">Agregar al carrito</button>
+
+  </div>
+</div>
+
+<!-- Notificación -->
+<div id="indexNotification" class="notification hidden"></div>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

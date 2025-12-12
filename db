@@ -1,0 +1,154 @@
+CREATE DATABASE IF NOT EXISTS miapp; 
+ 
+USE miapp; 
+ 
+CREATE TABLE users ( 
+  id INT AUTO_INCREMENT PRIMARY KEY, 
+  name VARCHAR(100), 
+  email VARCHAR(100) UNIQUE, 
+  password VARCHAR(255), 
+  rol ENUM('admin', 'cliente') DEFAULT 'cliente'
+); 
+ 
+CREATE TABLE products ( 
+  id INT AUTO_INCREMENT PRIMARY KEY, 
+  producto VARCHAR(150) NOT NULL, 
+  descripcion TEXT, 
+  precio_compra DECIMAL(10,2) NOT NULL, 
+  precio_venta DECIMAL(10,2) NOT NULL, 
+  stock INT DEFAULT 0, 
+  imagen_url TEXT, 
+  fecha_compra DATE NOT NULL 
+); 
+ 
+USE miapp; 
+ -- Tabla ventas (cabecera) 
+CREATE TABLE IF NOT EXISTS ventas ( 
+  id INT AUTO_INCREMENT PRIMARY KEY, 
+  cliente_id INT NULL, 
+  total DECIMAL(10,2) NOT NULL, 
+  metodo_pago ENUM('efectivo','tarjeta','transferencia','otro') DEFAULT 
+'efectivo', 
+  creado_por INT NULL, -- id del usuario que registró la venta (admin o cliente) 
+  fecha DATETIME DEFAULT CURRENT_TIMESTAMP, 
+  FOREIGN KEY (cliente_id) REFERENCES users(id) ON DELETE SET NULL, 
+  FOREIGN KEY (creado_por) REFERENCES users(id) ON DELETE SET NULL 
+); 
+ -- Tabla detalle_ventas (items) 
+CREATE TABLE IF NOT EXISTS detalle_ventas ( 
+  id INT AUTO_INCREMENT PRIMARY KEY, 
+  venta_id INT NOT NULL, 
+  producto_id INT NOT NULL, 
+  cantidad INT NOT NULL, 
+  precio_unitario DECIMAL(10,2) NOT NULL, 
+  subtotal DECIMAL(10,2) NOT NULL, 
+  FOREIGN KEY (venta_id) REFERENCES ventas(id) ON DELETE CASCADE, 
+  FOREIGN KEY (producto_id) REFERENCES products(id) ON DELETE RESTRICT 
+);
+USE miapp;
+
+-- ================================
+-- 1. Crear tabla de categorías
+-- ================================
+CREATE TABLE IF NOT EXISTS categorias (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL UNIQUE
+);
+
+-- ================================
+-- 2. Agregar columna categoria_id a tabla products
+-- ================================
+ALTER TABLE products
+ADD COLUMN categoria_id INT NULL,
+ADD CONSTRAINT fk_categoria_producto
+FOREIGN KEY (categoria_id) REFERENCES categorias(id);
+
+-- ================================
+-- 3. Insertar categorías iniciales
+-- ================================
+INSERT INTO categorias (nombre) VALUES
+('Tecnología'),
+('Hogar'),
+('Ropa'),
+('Accesorios'),
+('otros');
+-- ================================
+-- INSERT DE PRODUCTOS COMPLETO
+-- ================================
+
+INSERT INTO products (producto, descripcion, precio_compra, precio_venta, stock, imagen_url, fecha_compra, categoria_id) VALUES
+-- ACCESORIOS (categoria_id = 4)
+('Gafas Sol UrbanX','Gafas polarizadas con marco ligero',8,19,120,'https://picsum.photos/seed/acc1/400','2025-01-01',4),
+('Mochila Compact Lite','Mochila antirrobo con USB',14,35,80,'https://picsum.photos/seed/acc2/400','2025-01-01',4),
+('Cartera SlimFit','Cartera de cuero minimalista',6,15,200,'https://picsum.photos/seed/acc3/400','2025-01-01',4),
+('Reloj Classic Steel','Reloj analógico resistente al agua',12,29,75,'https://picsum.photos/seed/acc4/400','2025-01-01',4),
+('Pulsera EnergyFit','Pulsera elástica con cuentas metálicas',2,7,300,'https://picsum.photos/seed/acc5/400','2025-01-01',4),
+('Cinturón Leather Pro','Cinturón de cuero genuino',9,22,150,'https://picsum.photos/seed/acc6/400','2025-01-01',4),
+('Gorra StreetWave','Gorra ajustable de algodón',4,12,180,'https://picsum.photos/seed/acc7/400','2025-01-01',4),
+('Bufanda WinterSoft','Bufanda de lana suave',5,14,95,'https://picsum.photos/seed/acc8/400','2025-01-01',4),
+('Llavero MetalGear','Llavero metálico resistente',1.5,5,250,'https://picsum.photos/seed/acc9/400','2025-01-01',4),
+('Guantes GripTouch','Guantes térmicos con función táctil',3.5,10,140,'https://picsum.photos/seed/acc10/400','2025-01-01',4),
+
+-- HOGAR (categoria_id = 2)
+('Sábana FreshTouch','Juego de sábanas de microfibra',10,25,90,'https://picsum.photos/seed/h1/400','2025-01-01',2),
+('Almohada SoftCloud','Almohada viscoelástica',8,22,130,'https://picsum.photos/seed/h2/400','2025-01-01',2),
+('Juego de Toallas Lux','Toallas de algodón premium',7,18,110,'https://picsum.photos/seed/h3/400','2025-01-01',2),
+('Vaso CrystalSet','Set de 6 vasos de vidrio',5,14,100,'https://picsum.photos/seed/h4/400','2025-01-01',2),
+('Cacerola IronChef','Cacerola antiadherente',12,32,70,'https://picsum.photos/seed/h5/400','2025-01-01',2),
+('Lámpara DecoLight','Lámpara LED decorativa',9,24,60,'https://picsum.photos/seed/h6/400','2025-01-01',2),
+('Set Cubiertos Steel','Set de acero inoxidable 24 piezas',11,28,85,'https://picsum.photos/seed/h7/400','2025-01-01',2),
+('Alfombra HomeSoft','Alfombra antideslizante',6,18,50,'https://picsum.photos/seed/h8/400','2025-01-01',2),
+('Organizador SpaceBox','Organizador plegable de tela',3,9,200,'https://picsum.photos/seed/h9/400','2025-01-01',2),
+('Difusor AromaZen','Difusor ultrasónico con luz',10,27,55,'https://picsum.photos/seed/h10/400','2025-01-01',2),
+
+-- ROPA (categoria_id = 3)
+('Camiseta BasicFit','Camiseta de algodón unisex',3,10,250,'https://picsum.photos/seed/r1/400','2025-01-01',3),
+('Pantalón UrbanFlex','Pantalón flexible casual',8,22,120,'https://picsum.photos/seed/r2/400','2025-01-01',3),
+('Sudadera WarmUp','Sudadera con capucha',10,29,95,'https://picsum.photos/seed/r3/400','2025-01-01',3),
+('Pantalón Deportivo AirTrack','Pantalón deportivo respirable',7,20,140,'https://picsum.photos/seed/r4/400','2025-01-01',3),
+('Chaqueta WindShield','Chaqueta rompeviento',15,39,60,'https://picsum.photos/seed/r5/400','2025-01-01',3),
+('Vestido Casual Bloom','Vestido floral casual',9,25,80,'https://picsum.photos/seed/r6/400','2025-01-01',3),
+('Camisa ClassicLine','Camisa formal',8,24,100,'https://picsum.photos/seed/r7/400','2025-01-01',3),
+('Jeans StoneBlue','Vaqueros estilo slim',11,32,85,'https://picsum.photos/seed/r8/400','2025-01-01',3),
+('Calcetines ComfortPack','Pack de 3 calcetines',1.5,6,300,'https://picsum.photos/seed/r9/400','2025-01-01',3),
+('Abrigo WinterShield','Abrigo térmico',20,55,40,'https://picsum.photos/seed/r10/400','2025-01-01',3),
+
+-- TECNOLOGÍA (categoria_id = 1)
+('Auriculares BassPro','Auriculares inalámbricos',12,29,90,'https://picsum.photos/seed/t1/400','2025-01-01',1),
+('PowerBank 10K','Batería portátil 10,000 mAh',9,22,150,'https://picsum.photos/seed/t2/400','2025-01-01',1),
+('Smartwatch FitTrack','Reloj inteligente multideporte',18,45,70,'https://picsum.photos/seed/t3/400','2025-01-01',1),
+('Teclado RGB Wave','Teclado mecánico RGB',20,49,50,'https://picsum.photos/seed/t4/400','2025-01-01',1),
+('Mouse UltraGrip','Ratón ergonómico',6,15,130,'https://picsum.photos/seed/t5/400','2025-01-01',1),
+('Altavoz SoundCube','Mini altavoz Bluetooth',8,20,110,'https://picsum.photos/seed/t6/400','2025-01-01',1),
+('Cámara HomeSecure','Cámara WiFi de vigilancia',16,39,60,'https://picsum.photos/seed/t7/400','2025-01-01',1),
+('Cable USB-C Pro','Cable reforzado 1 m',2,7,300,'https://picsum.photos/seed/t8/400','2025-01-01',1),
+('Tablet LiteTab 10"','Tablet básica 10 pulgadas',45,89,40,'https://picsum.photos/seed/t9/400','2025-01-01',1),
+('Monitor HDView 24"','Monitor Full HD 24"',70,129,25,'https://picsum.photos/seed/t10/400','2025-01-01',1),
+
+-- OTROS (categoria_id = 5)
+('Kit de Arte ColorMix','Set de pinceles, lápices y acuarelas',6,15,80,'https://picsum.photos/seed/o1/400','2025-01-01',5),
+('Paraguas WindSafe','Paraguas resistente al viento',4,12,150,'https://picsum.photos/seed/o2/400','2025-01-01',5),
+('Termo SteelBottle','Termo de acero inoxidable 500 ml',5,14,120,'https://picsum.photos/seed/o3/400','2025-01-01',5),
+('Botella SportHydro','Botella deportiva reutilizable',2,7,200,'https://picsum.photos/seed/o4/400','2025-01-01',5),
+('Maletín OfficePro','Maletín ejecutivo acolchado',10,28,60,'https://picsum.photos/seed/o5/400','2025-01-01',5),
+('Linterna PocketBeam','Linterna LED recargable',3,9,140,'https://picsum.photos/seed/o6/400','2025-01-01',5),
+('Juego de Herramientas MiniFix','Set de herramientas básicas',7,19,75,'https://picsum.photos/seed/o7/400','2025-01-01',5),
+('Cuaderno NotePlus','Cuaderno anillado 120 hojas',1.2,4,300,'https://picsum.photos/seed/o8/400','2025-01-01',5),
+('Juguete PuzzleCube','Cubo rompecabezas 3D',1.5,5,260,'https://picsum.photos/seed/o9/400','2025-01-01',5),
+('Botiquín FirstCare','Mini botiquín portátil',4,11,90,'https://picsum.photos/seed/o10/400','2025-01-01',5);
+
+ALTER TABLE ventas
+ADD COLUMN nombre_envio VARCHAR(255) NULL,
+ADD COLUMN direccion_envio VARCHAR(255) NULL,
+ADD COLUMN ciudad_envio VARCHAR(100) NULL,
+ADD COLUMN telefono_envio VARCHAR(50) NULL,
+ADD COLUMN email_envio VARCHAR(100) NULL,
+ADD COLUMN notas_envio TEXT NULL;
+ALTER TABLE detalle_ventas
+DROP FOREIGN KEY detalle_ventas_ibfk_2;
+
+ALTER TABLE detalle_ventas
+ADD CONSTRAINT detalle_ventas_ibfk_2
+FOREIGN KEY (producto_id) REFERENCES products(id)
+ON DELETE CASCADE;
+

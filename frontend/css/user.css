@@ -1,0 +1,240 @@
+/* ===== RESET / BASE ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f2f4f7;
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-bottom: 60px;
+}
+
+/* Evitar estilos de enlaces por defecto en toda la página */
+a { color: inherit; text-decoration: none; }
+a:focus, button:focus, input:focus, select:focus { outline: none; box-shadow: 0 0 0 3px rgba(74,144,226,0.12); }
+
+/* ===== LOGOUT BUTTON (Corregido para alineación) ===== */
+.logout-btn {
+  background: #ff6b6b;
+  color: #fff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255,107,107,0.18);
+  transition: transform .12s ease, background .12s ease;
+  margin-left: auto; /* 🔥 PARA QUE SE VAYA A LA DERECHA */
+}
+.logout-btn:hover { 
+  transform: translateY(-3px);
+  background: #ff4e4e;
+}
+
+/* ===== HEADER / NAV ===== */
+header {
+  width: 100%;
+  background: #fff;
+  padding: 14px 24px;
+  border-bottom: 1px solid #e6e9ee;
+  position: relative;
+  margin-top: 0; /* 🔥 QUITAR ESPACIO INNECESARIO */
+}
+
+nav {
+  display: flex;          /* 🔥 AHORA ALINEA TODO */
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+nav a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #fff;
+  color: #333;
+  font-weight: 500;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+  transition: transform .12s ease, background .12s ease, color .12s ease;
+}
+
+nav a:hover {
+  background: #ff6b6b;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* ===== PAGE TITLE ===== */
+h1 {
+  width: calc(100% - 40px);
+  max-width: 1200px;
+  margin: 36px auto 18px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.2px;
+}
+
+/* ===== TABLE CARD ===== */
+.table-wrap {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto 50px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(18,30,54,0.06);
+}
+
+thead {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+thead th {
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+tbody td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fbfbfb; }
+
+/* ID column small width */
+table td:first-child {
+  width: 48px;
+  font-weight: 600;
+  color: #666;
+}
+
+/* ===== ACCIÓN: BOTONES ===== */
+.action-btn, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #fff;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+/* editar (azul) */
+.edit-btn, .editar {
+  background: linear-gradient(180deg,#4a90e2,#357dc9);
+  box-shadow: 0 6px 16px rgba(74,144,226,0.22);
+}
+.edit-btn:hover, .editar:hover { transform: translateY(-3px); }
+
+/* eliminar (rojo) */
+.delete-btn, .eliminar {
+  background: linear-gradient(180deg,#ff6b6b,#ff4e4e);
+  box-shadow: 0 6px 16px rgba(255,78,78,0.18);
+}
+.delete-btn:hover, .eliminar:hover { transform: translateY(-3px); }
+
+.action-btn.small {
+  padding: 8px;
+  min-width: 36px;
+  border-radius: 10px;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(6,10,20,0.36);
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  width: 420px;
+  max-width: calc(100% - 40px);
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 18px 50px rgba(4,12,30,0.2);
+  animation: modalIn .18s cubic-bezier(.2,.9,.3,1);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(6px) scale(.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-content h2 {
+  text-align:center;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+/* inputs del modal */
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #e6e9ee;
+  background: #fbfbfb;
+  font-size: 14px;
+}
+
+/* botones dentro del modal */
+.save-modal-btn {
+  background: linear-gradient(180deg,#ff6b6b,#ff6b6b);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.cancel-modal-btn {
+  background: #efefef;
+  color: #333;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  h1 { font-size: 24px; margin-top: 24px; }
+  .modal-content { width: 94%; padding: 18px; }
+  nav { gap: 8px; }
+}
+
+/* ===== UTILS ===== */
+.centered { display:flex; align-items:center; justify-content:center; }
+.small-muted { color:#8b8f95; font-size:13px; }

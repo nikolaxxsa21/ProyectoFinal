@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Gestión de Productos</title>
+<link rel="stylesheet" href="../css/productos.css" />
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="admin.html">Inicio</a> 
+    <a href="users.html">Usuarios</a>
+    <a href="productos.html" class="active">Productos</a>
+    <a href="venta.html">Ventas</a>
+  </nav>
+</header>
+
+<h1>Gestión de Productos</h1>
+
+<!-- ============================= -->
+<!-- FORMULARIO DE CREACIÓN        -->
+<!-- ============================= -->
+<form id="productoForm" class="form-container">
+  <input type="text" id="producto" placeholder="Producto" />
+  <input type="text" id="descripcion" placeholder="Descripción" />
+  <input type="number" id="precio_compra" placeholder="Precio Compra" />
+  <input type="number" id="precio_venta" placeholder="Precio Venta" />
+  <input type="number" id="stock" placeholder="Stock" />
+  <input type="text" id="imagen_url" placeholder="URL Imagen" />
+  <input type="date" id="fecha_compra" />
+
+  <select id="categoria">
+    <option value="">Seleccionar categoría</option>
+  </select>
+
+  <button type="submit" class="btn">Guardar</button>
+</form>
+
+<h2>Lista de Productos</h2>
+
+<!-- ============================= -->
+<!-- TABLA DE PRODUCTOS            -->
+<!-- ============================= -->
+<table id="tablaProductos">
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Producto</th>
+  <th>Descripción</th>
+  <th>Compra</th>
+  <th>Stock</th>
+  <th>Imagen</th>
+  <th>Categoría</th>
+  <th>Fecha</th>
+  <th>Acciones</th>
+</tr>
+</thead>
+<tbody id="listaProductos"></tbody>
+</table>
+
+<!-- ============================= -->
+<!-- MODAL DE EDICIÓN              -->
+<!-- ============================= -->
+<div id="editModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Editar Producto</h2>
+
+    <form id="editForm" class="form-container" novalidate>
+
+      <input type="hidden" id="editId" />
+
+      <input type="text" id="editProducto" placeholder="Producto" />
+      <input type="text" id="editDescripcion" placeholder="Descripción" />
+      <input type="number" id="editPrecioCompra" placeholder="Precio Compra" />
+      <input type="number" id="editPrecioVenta" placeholder="Precio Venta" />
+      <input type="number" id="editStock" placeholder="Stock" />
+      <input type="text" id="editImagenUrl" placeholder="URL Imagen" />
+      <input type="date" id="editFechaCompra" />
+
+      <select id="editCategoria">
+        <option value="">Seleccionar categoría</option>
+      </select>
+
+      <button type="submit" class="btn editar">Guardar</button>
+      <button type="button" id="closeModal" class="btn eliminar">Cancelar</button>
+
+    </form>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- MODAL SWEET PERSONALIZADO     -->
+<!-- ============================= -->
+<div id="modalGlobal" class="sweet-modal hidden">
+  <div class="sweet-box">
+    <div id="sweetIcon" class="sweet-icon">!</div>
+    <h3 id="sweetTitle">Título</h3>
+    <p id="sweetMessage">Mensaje del modal</p>
+
+    <div id="sweetButtons" class="sweet-buttons">
+      <!-- Botones dinámicos -->
+    </div>
+  </div>
+</div>
+
+<script src="../js/productos.js"></script>
+</body>
+</html>

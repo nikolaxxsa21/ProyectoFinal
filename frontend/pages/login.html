@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - PlixBuy</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">PB</div>
+        <h2>PlixBuy</h2>
+      </div>
+      <nav>
+        <a href="../pages/register.html" class="btn primary">Registrarse</a>
+        <a href="../pages/catalogo.html" class="btn">Catálogo</a>
+        <a href="../pages/index.html" class="btn">Inicio</a>
+
+      </nav>
+    </header>
+
+    <h2>Iniciar Sesión</h2>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Correo electrónico">
+      <input type="password" id="password" placeholder="Contraseña">
+      <button class="btn primary" type="submit">Entrar</button>
+    </form>
+
+    <footer>
+      <p>© 2025 Tienda PlixBuy</p>
+    </footer>
+  </div>
+
+  <!-- 🔥 MODAL GLOBAL (DEBE IR FUERA DEL .app) -->
+  <div id="modalGlobal" class="hidden">
+    <div class="sweet-box">
+      <div id="sweetIcon" class="sweet-icon">!</div>
+      <h3 id="sweetTitle">Mensaje</h3>
+      <p id="sweetMessage">...</p>
+      <div id="sweetButtons" class="sweet-buttons"></div>
+    </div>
+  </div>
+
+  <script src="../js/login.js"></script>
+</body>
+</html>

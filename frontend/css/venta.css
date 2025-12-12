@@ -1,0 +1,155 @@
+/* =====================================
+   ESTILO GLOBAL – PALETA PLIXBUY
+===================================== */
+body.venta-page {
+  font-family: 'Inter', Arial, sans-serif;
+  background: #f4f6f9;
+  margin: 0;
+  padding: 0;
+  color: #222;
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+header {
+  background: #ffffff;
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+}
+
+header nav {
+  display: flex;
+  gap: 25px;
+}
+
+header nav a {
+  color: #222;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: 0.2s;
+  border: 1px solid #e5e5e5;
+}
+
+header nav a:hover {
+  background: #f0f0f0;
+}
+
+header nav a.active {
+  background: #ff5f57;
+  color: white;
+  border-color: #ff5f57;
+}
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+===================================== */
+.venta-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.venta-container h1 {
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* =====================================
+   FILTROS
+===================================== */
+.filtros-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.filtros-container input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  background: #f9f9f9;
+  width: 260px;
+  transition: 0.2s;
+}
+
+.filtros-container input:focus {
+  outline: none;
+  border-color: #ff5f57;
+  background: #fff;
+}
+
+/* =====================================
+   TABLA DE VENTAS
+===================================== */
+.ventas-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+.ventas-table thead {
+  background: #ff5f57;
+  color: white;
+}
+
+.ventas-table th,
+.ventas-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+
+
+/* =====================================
+   MODAL DETALLE DE VENTA
+===================================== */
+.modal-content {
+  border-radius: 18px;
+  padding: 10px;
+}
+
+.cliente-detalle-box {
+  background: #f7f9fc;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid #e3e3e3;
+  font-size: 14px;
+}
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.producto-item {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid #e5e5e5;
+}
+
+.producto-item img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+#detalleVentaId {
+  font-weight: bold;
+}
