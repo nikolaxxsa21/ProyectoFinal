@@ -1,6 +1,6 @@
-// ==============================
+
 // SWEET MODALES PERSONALIZADOS
-// ==============================
+
 function sweetModal({ icon = "❗", title = "Mensaje", message = "", buttons = [] }) {
   const modal = document.getElementById("modalGlobal");
   const sweetIcon = document.getElementById("sweetIcon");
