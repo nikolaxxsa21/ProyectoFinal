@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 
 dotenv.config();
 
-/**
+/*
  * Middleware para verificar token JWT
  */
 export const verifyToken = (req, res, next) => {
