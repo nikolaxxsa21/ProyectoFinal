@@ -1,8 +1,4 @@
-/* user.css 
-   Estilo: glassmorphism + gradientes + animaciones suaves 
-   Versión corregida: modal oculto por defecto, botón cerrar estilado y no 
-intrusivo. 
-*/ 
+
  
 :root { 
   --glass-bg: rgba(255,255,255,0.06); 
