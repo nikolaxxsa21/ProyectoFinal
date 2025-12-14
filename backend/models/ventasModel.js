@@ -1,8 +1,7 @@
 import { pool } from '../config/db.js';
 
-// =====================================================
 //       CREAR VENTA (con datos de envío del cliente)
-// =====================================================
+
 export const createSaleTransaction = async (
   clienteId,
   items,
