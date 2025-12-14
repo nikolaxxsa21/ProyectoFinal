@@ -1,6 +1,6 @@
-// ============================
+
 //  REFERENCIAS DEL DOM
-// ============================
+
 const cartItemsEl = document.getElementById("cartItems");
 const cartTotalEl = document.getElementById("cartTotal");
 const btnCheckout = document.getElementById("btnCheckout");

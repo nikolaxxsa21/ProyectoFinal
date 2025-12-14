@@ -81,7 +81,7 @@ export const getSales = async (req, res) => {
   }
 };
 
-// =====================================================
+
 // GET /api/ventas/:id (Admin o Propietario)
 export const getSaleById = async (req, res) => {
   const ventaId = req.params.id;
