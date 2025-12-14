@@ -12,9 +12,9 @@ import {
 
 dotenv.config();
 
-// ================================
+
 // 📌 Listar usuarios
-// ================================
+
 export async function getUsers(req, res) {
   try {
     const users = await getAllUsers();
