@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ============================================
+
   // API
-  // ============================================
+
   const API_URL = "http://localhost:3000/api/productos";
   const CATEGORIAS_API = "http://localhost:3000/api/categorias";
 

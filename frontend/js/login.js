@@ -1,6 +1,6 @@
-// ====================================
+
 //    LOGIN + MODALES PERSONALIZADOS
-// ====================================
+
 const form = document.getElementById("loginForm");
 
 // Modal global

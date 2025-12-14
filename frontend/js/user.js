@@ -7,9 +7,9 @@ const closeModal = document.getElementById("closeModal");
 // Token
 const token = localStorage.getItem("token");
 
-// ===============================
+
 // Cargar usuarios
-// ===============================
+
 async function loadUsers() {
   const res = await fetch(API_URL, {
     headers: { Authorization: `Bearer ${token}` },
