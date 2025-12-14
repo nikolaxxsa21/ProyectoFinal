@@ -13,9 +13,9 @@ const buscarFecha = document.getElementById('buscarFecha');
 // Aquí guardamos todas las ventas
 let ventasData = [];
 
-// ===============================
+
 //  Cargar historial de ventas
-// ===============================
+
 async function loadHistorial() {
   try {
     const resp = await fetch('http://localhost:3000/api/ventas', {
