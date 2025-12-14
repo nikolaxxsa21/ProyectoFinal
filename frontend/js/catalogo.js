@@ -28,9 +28,9 @@ function showNotification(msg = "Producto agregado al carrito") {
     }, 1800);
 }
 
-// ================================
+
 // Carrito
-// ================================
+
 function getCart() {
   try {
     return JSON.parse(localStorage.getItem('cart') || '[]');
