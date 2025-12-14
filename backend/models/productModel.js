@@ -1,8 +1,8 @@
 import { pool } from "../config/db.js";
 
-// ===============================
+
 //  GET ALL PRODUCTS
-// ===============================
+
 export const getAllProducts = async () => {
   const [rows] = await pool.query(`
     SELECT 

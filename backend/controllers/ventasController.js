@@ -5,7 +5,7 @@ import {
   getSalesByClient 
 } from '../models/ventasModel.js';
 
-// =====================================================
+
 // POST /api/ventas (Cliente)
 export const createSale = async (req, res) => {
   const clienteId = req.user.id;
